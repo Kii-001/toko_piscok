@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;500;700&family=Stalemate&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.min.css"
+  />
+  <link rel="stylesheet" href="css/font/flaticon.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Dela</title>
+</head>
+<body>
+
+  <i class="icon-menu burger-button" id="burger-menu"></i>
+
+  <nav class="nav-bar">
+    <ul class="nav-bar-options">
+      <li>
+        <a href="#home">Home</a>
+      </li>
+      <li>
+        <a href="#about_us">About us</a>
+      </li>
+      <li>
+        <a href="#our_products">Our products</a>
+      </li>
+      <li>
+        <a href="#contact">Contact</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <h1>Dela</h1>
+        <p>Pisang Coklat Lumer</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about_us">
+      <div class="about-container">
+        <h3 class="section-id">Tentang kita</h3>
+        <p class="content-about-subtitle">Selamat datang di web kami</p>
+        <p class="content-about-description">Bingung cari camilan? Pisang coklat lumer adalah jawabannya! Coklat yang meleleh dengan pisang manis, bikin ketagihan!</p>
+      </div>
+    </section>
+
+    <div class="section-motto">
+      <p>Seenak memek lumer</p>
+    </div>
+
+    <section class="products-section" id="our_products">
+      <div class="products-container">
+        <h3 class="section-id">Produk kami</h3>
+        <p>Bukan hanya pisang, bukan hanya coklat! Kombinasi keduanya menciptakan keajaiban rasa yang lumer di mulut</p>
+        <div class="products-items-container">
+          <div class="img-item-container">
+            <figure class="img-container">
+              <img src="images/dela6.jpeg" alt="rolls tray">
+            </figure>
+            <div class="img-description">
+              <p>Oreo</p>
+            </div>
+          </div>
+          
+          <div class="img-item-container">
+            <figure class="img-container">
+              <img src="images/dela5.jpeg" alt="ham bread">
+            </figure>
+            <div class="img-description">
+              <p>Coklat</p>
+            </div>
+          </div>
+        
+          <div class="img-item-container">
+            <figure class="img-container">
+              <img src="images/dela4.jpeg" alt="mini bread">
+            </figure>
+            <div class="img-description">
+              <p>Mix</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-container">
+          <a href="" role="button" class="products-button">
+            See more...
+          </a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <div class="contact-description">
+          <h3 class="section-id">Kontak kami</h3>
+          <p>Kami hadir di kota medan dan sekitarnya</p>
+        </div>
+
+        <div class="contact-form">
+          <form action="" class="form-content">
+            <label for="name">Name</label>
+            <input type="text" placeholder="Name" id="name">
+            <label for="email">Email</label>
+            <input type="text" placeholder="Email" id="email">
+            <label for="message">Enter your message</label>
+            <textarea placeholder="Message" style="height:100px" id="message"></textarea>
+            <input type="submit" name="submit" value="Submit">
+          </form>
+        </div>   
+        
+        <div class="contact-media">
+          <div class="social-media-icons">
+            <a href="#">
+              <span class="flaticon-001-facebook"></span>
+            </a>
+            <a href="#">
+              <span class="flaticon-011-instagram"></span>
+            </a>
+          </div>
+          <p>dela@gmail.com / tel: 123-4567</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>  by: fathur rizky_</p>
+  </footer>
+  
+  <script>
+    const mobile = window.matchMedia("screen and (max-width: 540px)");
+    const navBar = document.querySelector(".nav-bar"); 
+    const navigationItems = document.querySelectorAll(".nav-bar a");
+    const burgerButton = document.querySelector("#burger-menu");
+
+    mobile.addListener(validation)
+
+    function validation(event){
+      if (event.matches) {
+        burgerButton.addEventListener("click", showHide)
+        } else{          burgerButton.removeEventListener("click", showHide)
+        }
+      }
+    validation(mobile);
+
+    navigationItems.forEach(i => i.addEventListener('click', function() {
+    navBar.classList.remove("is-active");
+    }));
+
+    function showHide(){
+      navBar.classList.toggle("is-active");
+     }
+  </script>
+</body>
+</html>
